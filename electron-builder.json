@@ -1,0 +1,37 @@
+{
+  "appId": "com.bustlauncher.app",
+  "productName": "Bust Launcher",
+  "copyright": "Copyright © 2026 Bust Launcher",
+  "directories": {
+    "output": "release",
+    "buildResources": "build"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*",
+    "package.json"
+  ],
+  "asar": true,
+  "win": {
+    "target": ["nsis", "portable"],
+    "icon": "build/icon.ico",
+    "artifactName": "BustLauncher-Setup-${version}.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Bust Launcher",
+    "artifactName": "BustLauncher-Setup-${version}.${ext}"
+  },
+  "portable": {
+    "artifactName": "BustLauncher-${version}-Portable.${ext}"
+  },
+  "linux": {
+    "target": "AppImage",
+    "icon": "build/icon.png",
+    "category": "Game"
+  },
+  "publish": null
+}
