@@ -4,6 +4,7 @@ import { AuthProvider } from './hooks/useAuth';
 import { I18nProvider } from './i18n';
 import { ToastProvider } from './components/Toast';
 import { LaunchProvider } from './hooks/useLaunch';
+import { VersionPickerProvider } from './hooks/useVersionPicker';
 import { PlayPage } from './pages/PlayPage';
 import { VersionsPage } from './pages/VersionsPage';
 import { InstancesPage } from './pages/InstancesPage';
@@ -66,7 +67,9 @@ function App() {
         <I18nProvider>
           <ToastProvider>
             <LaunchProvider>
-              <AppLayout />
+              <VersionPickerProvider>
+                <AppLayout />
+              </VersionPickerProvider>
             </LaunchProvider>
           </ToastProvider>
         </I18nProvider>

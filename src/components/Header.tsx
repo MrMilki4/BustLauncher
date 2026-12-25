@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Minus, Square, X, ChevronDown, UserPlus, LogOut, Gamepad2 } from 'lucide-react';
+import { Minus, Square, X, ChevronDown, UserPlus, LogOut, Gamepad2, Layers, Flame } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { cn } from '../utils/cn';
 import { Avatar } from './Avatar';
@@ -7,6 +7,7 @@ import { Badge } from './Badge';
 import { Tooltip } from './Tooltip';
 import { useAuth } from '../hooks/useAuth';
 import { useLaunch } from '../hooks/useLaunch';
+import { useVersionPicker } from '../hooks/useVersionPicker';
 import { useI18n } from '../i18n';
 import { avatarUrl } from '../utils/auth';
 import { openAddOfflineModal, openAddElyModal } from './AccountModals';
@@ -14,6 +15,7 @@ import { openAddOfflineModal, openAddElyModal } from './AccountModals';
 export function Header() {
   const { activeProfile, profiles, setActiveProfile } = useAuth();
   const { gameRunning } = useLaunch();
+  const { selectedVersion, selectedCategory, openPicker } = useVersionPicker();
   const { t } = useI18n();
   const location = useLocation();
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -50,6 +52,25 @@ export function Header() {
     >
       <div className="flex items-center gap-3">
         <h1 className="text-lg font-semibold text-white">{t(pageKey)}</h1>
+        <button
+          data-testid="open-version-picker"
+          onClick={() => openPicker()}
+          className="app-no-drag flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-[#2a2a4a] hover:border-[#e94560]/50 hover:bg-white/[0.07] transition-all"
+          title={t('picker.title')}
+        >
+          {selectedCategory === 'cheats' ? (
+            <Flame className="w-3.5 h-3.5 text-amber-400" />
+          ) : (
+            <Layers className="w-3.5 h-3.5 text-[#e94560]" />
+          )}
+          <span className="text-sm font-medium text-white">{selectedVersion}</span>
+          {selectedCategory === 'cheats' && (
+            <Badge variant="warning" size="sm">
+              {t('picker.tabCheats')}
+            </Badge>
+          )}
+          <ChevronDown className="w-3.5 h-3.5 text-[#a0a0b0]" />
+        </button>
         {gameRunning && (
           <Badge variant="success" size="sm" dot>
             {t('header.gameRunning')}

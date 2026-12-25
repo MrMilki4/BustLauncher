@@ -6,6 +6,14 @@ export interface MinecraftVersion {
   javaMajor: number;
 }
 
+export type VersionCategory = 'normal' | 'cheats' | 'installed';
+
+export interface ReleaseVersionInfo {
+  id: string;
+  type: string;
+  releaseTime: string;
+}
+
 export interface AuthProfile {
   id: string;
   username: string;
@@ -83,6 +91,7 @@ export interface VersionDetails {
 
 export interface LaunchOptions {
   version: string;
+  category?: string;
   profile: AuthProfile;
   gameDir?: string;
   instanceGameDir?: string;

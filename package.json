@@ -1,7 +1,7 @@
 {
   "name": "bust-launcher",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Offline-first Minecraft launcher with Ely.by support",
   "main": "electron/main.js",
   "scripts": {

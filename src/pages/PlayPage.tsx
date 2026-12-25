@@ -1,5 +1,20 @@
 import { useState, useEffect } from 'react';
-import { Play, Plus, Settings, FolderOpen, Loader2, Square, Terminal, Cpu, MemoryStick, CalendarDays, ShieldCheck } from 'lucide-react';
+import {
+  Play,
+  Plus,
+  Settings,
+  FolderOpen,
+  Loader2,
+  Square,
+  Terminal,
+  Cpu,
+  MemoryStick,
+  CalendarDays,
+  ShieldCheck,
+  ChevronDown,
+  Layers,
+  Flame,
+} from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/Button';
 import { Card, CardHeader, CardTitle, CardContent } from '../components/Card';
@@ -10,10 +25,11 @@ import { Dropdown, DropdownOption } from '../components/Dropdown';
 import { Console } from '../components/Console';
 import { openAddOfflineModal, openAddElyModal } from '../components/AccountModals';
 import { useAuth } from '../hooks/useAuth';
-import { useLaunch, getLastVersion, setLastVersion } from '../hooks/useLaunch';
+import { useLaunch } from '../hooks/useLaunch';
+import { useVersionPicker } from '../hooks/useVersionPicker';
 import { useToast } from '../components/Toast';
 import { useI18n } from '../i18n';
-import { SUPPORTED_VERSIONS, findVersion, getVersionColor, formatDate } from '../utils/versions';
+import { findVersion, getVersionColor, formatDate } from '../utils/versions';
 import { avatarUrl } from '../utils/auth';
 import { cn } from '../utils/cn';
 import { TranslationKey } from '../i18n';
@@ -34,26 +50,42 @@ export function PlayPage() {
   const { t, language } = useI18n();
   const navigate = useNavigate();
 
-  const [selectedVersion, setSelectedVersion] = useState(() => {
-    const last = getLastVersion(SUPPORTED_VERSIONS[1].id);
-    return findVersion(last) ? last : SUPPORTED_VERSIONS[1].id;
-  });
+  const { selectedVersion, selectedCategory, openPicker } = useVersionPicker();
   const [showConsole, setShowConsole] = useState(settings.showConsole);
+  const [extraMeta, setExtraMeta] = useState<{ releaseTime?: string; javaMajor?: number }>({});
 
   useEffect(() => {
     setShowConsole(settings.showConsole);
   }, [settings.showConsole]);
 
-  const version = findVersion(selectedVersion) ?? SUPPORTED_VERSIONS[0];
+  const known = findVersion(selectedVersion);
+  useEffect(() => {
+    setExtraMeta({});
+    if (findVersion(selectedVersion) || !window.electronAPI) return;
+    let cancelled = false;
+    window.electronAPI
+      .getVersionDetails({ gameDir: settings.gameDir || undefined, version: selectedVersion })
+      .then((res) => {
+        if (!cancelled && res.success && res.details) {
+          setExtraMeta({ releaseTime: res.details.releaseTime || undefined, javaMajor: res.details.javaMajor });
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedVersion, settings.gameDir]);
+
+  const releaseTime = known?.releaseTime || extraMeta.releaseTime;
+  const javaMajor = known?.javaMajor ?? extraMeta.javaMajor;
+  const categoryLabel =
+    selectedCategory === 'cheats'
+      ? t('picker.tabCheats')
+      : selectedCategory === 'installed'
+        ? t('picker.tabInstalled')
+        : t('picker.tabNormal');
   const isInstalled = installed.includes(selectedVersion);
   const busy = isLaunching || gameRunning;
-
-  const versionOptions: DropdownOption[] = SUPPORTED_VERSIONS.map((v) => ({
-    value: v.id,
-    label: v.name,
-    description: `${formatDate(v.releaseTime, language)} · ${t('versions.java', { major: v.javaMajor })}`,
-    icon: <span className={cn('w-2 h-2 rounded-full', v.id.startsWith('26.') ? 'bg-sky-400' : v.id.startsWith('1.21') ? 'bg-emerald-400' : 'bg-red-400')} />,
-  }));
 
   const profileOptions: DropdownOption[] = profiles.map((p) => ({
     value: p.id,
@@ -63,16 +95,11 @@ export function PlayPage() {
   }));
 
   const handleLaunch = async () => {
-    const result = await launch({ version: selectedVersion });
+    const result = await launch({ version: selectedVersion, category: selectedCategory });
     if (!result.success) {
       toast(`${t('play.launchFailed')}: ${result.error}`, 'error');
       if (result.code === 'ELY_RELOGIN') openAddElyModal();
     }
-  };
-
-  const handleSelectVersion = (id: string) => {
-    setSelectedVersion(id);
-    setLastVersion(id);
   };
 
   const phaseLabel = launchProgress
@@ -94,13 +121,43 @@ export function PlayPage() {
               {/* Version */}
               <div className="space-y-2">
                 <label className="block text-sm font-medium text-[#a0a0b0]">{t('play.version')}</label>
-                <Dropdown
-                  options={versionOptions}
-                  value={selectedVersion}
-                  onChange={handleSelectVersion}
-                  placeholder={t('play.version')}
+                <button
+                  data-testid="open-version-picker"
+                  onClick={() => openPicker()}
                   disabled={busy}
-                />
+                  className="w-full flex items-center justify-between gap-3 p-4 rounded-xl bg-[#1a1a2e]/60 border border-[#2a2a4a] hover:border-[#e94560]/50 transition-all text-left group disabled:opacity-60"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-11 h-11 rounded-xl bg-[#e94560]/10 border border-[#e94560]/25 flex items-center justify-center shrink-0">
+                      {selectedCategory === 'cheats' ? (
+                        <Flame className="w-5 h-5 text-amber-400" />
+                      ) : (
+                        <Layers className="w-5 h-5 text-[#e94560]" />
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-lg font-bold text-white">{selectedVersion}</span>
+                        <Badge variant={selectedCategory === 'cheats' ? 'warning' : 'outline'} size="sm">
+                          {categoryLabel}
+                        </Badge>
+                        {isInstalled && (
+                          <Badge variant="success" size="sm">
+                            {t('versions.installed')}
+                          </Badge>
+                        )}
+                      </div>
+                      <p className="text-xs text-[#6b6b80] mt-1">
+                        {releaseTime ? `${formatDate(releaseTime, language)} · ` : ''}
+                        {javaMajor ? t('versions.java', { major: javaMajor }) : t('picker.javaAuto')}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="flex items-center gap-1.5 text-sm text-[#a0a0b0] group-hover:text-white shrink-0">
+                    {t('picker.open')}
+                    <ChevronDown className="w-4 h-4" />
+                  </span>
+                </button>
               </div>
 
               {/* Account */}
@@ -183,7 +240,7 @@ export function PlayPage() {
                   ) : (
                     <>
                       <Play className="w-5 h-5 mr-2" />
-                      {isInstalled ? t('play.play') : t('play.installAndPlay')} · {version.name}
+                      {isInstalled ? t('play.play') : t('play.installAndPlay')} · {selectedVersion}
                     </>
                   )}
                 </Button>
@@ -258,19 +315,24 @@ export function PlayPage() {
                 <CardTitle className="text-base">{t('play.aboutVersion')}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className={cn('text-2xl font-bold', getVersionColor(version.id))}>{version.name}</span>
+                <div className="flex items-center justify-between gap-2">
+                  <span className={cn('text-2xl font-bold', getVersionColor(selectedVersion))}>{selectedVersion}</span>
                   <Badge variant={isInstalled ? 'success' : 'outline'} size="sm">
                     {isInstalled ? t('versions.installed') : t('versions.release')}
                   </Badge>
                 </div>
+                {selectedCategory === 'cheats' && (
+                  <Badge variant="warning" size="sm">
+                    {t('picker.tabCheats')}
+                  </Badge>
+                )}
                 <div className="flex items-center gap-2 text-sm text-[#a0a0b0]">
                   <CalendarDays className="w-4 h-4 text-[#6b6b80]" />
-                  {t('play.released')}: {formatDate(version.releaseTime, language)}
+                  {t('play.released')}: {releaseTime ? formatDate(releaseTime, language) : '—'}
                 </div>
                 <div className="flex items-center gap-2 text-sm text-[#a0a0b0]">
                   <Cpu className="w-4 h-4 text-[#6b6b80]" />
-                  {t('play.requiresJava', { major: version.javaMajor })}
+                  {javaMajor ? t('play.requiresJava', { major: javaMajor }) : t('picker.javaAuto')}
                 </div>
                 <p className="text-xs text-[#6b6b80] leading-relaxed">{t('play.javaNote')}</p>
               </CardContent>

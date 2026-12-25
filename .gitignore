@@ -13,7 +13,7 @@ dist-ssr
 *.local
 
 # Build output
-electron/
+/electron/
 release/
 *.tsbuildinfo
 

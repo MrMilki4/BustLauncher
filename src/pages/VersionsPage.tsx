@@ -8,7 +8,8 @@ import { Progress } from '../components/Progress';
 import { Modal, ConfirmDialog } from '../components/Modal';
 import { Tabs, TabsList, TabTrigger, TabContent } from '../components/Tabs';
 import { useAuth } from '../hooks/useAuth';
-import { useLaunch, setLastVersion } from '../hooks/useLaunch';
+import { useLaunch } from '../hooks/useLaunch';
+import { useVersionPicker } from '../hooks/useVersionPicker';
 import { useToast } from '../components/Toast';
 import { useI18n } from '../i18n';
 import { SUPPORTED_VERSIONS, findVersion, getVersionColor, formatDate, formatBytes } from '../utils/versions';
@@ -18,6 +19,7 @@ import { cn } from '../utils/cn';
 export function VersionsPage() {
   const { settings } = useAuth();
   const { installed, refreshInstalled } = useLaunch();
+  const { selectVersion } = useVersionPicker();
   const { toast } = useToast();
   const { t, language } = useI18n();
   const navigate = useNavigate();
@@ -89,7 +91,7 @@ export function VersionsPage() {
   };
 
   const handlePlay = (id: string) => {
-    setLastVersion(id);
+    selectVersion(id, 'normal');
     navigate('/');
   };
 

@@ -13,7 +13,7 @@ interface LaunchContextType {
   installed: string[];
   clearLogs: () => void;
   refreshInstalled: () => Promise<void>;
-  launch: (opts: { version: string; instance?: Instance }) => Promise<{ success: boolean; error?: string; code?: string }>;
+  launch: (opts: { version: string; category?: string; instance?: Instance }) => Promise<{ success: boolean; error?: string; code?: string }>;
   stop: () => Promise<void>;
 }
 
@@ -148,7 +148,7 @@ export function LaunchProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const launch = useCallback(
-    async (opts: { version: string; instance?: Instance }) => {
+    async (opts: { version: string; category?: string; instance?: Instance }) => {
       if (!window.electronAPI) return { success: false, error: 'Desktop API unavailable' };
       if (!activeProfile) return { success: false, error: t('play.noAccount') };
       if (gameRunning || isLaunching) return { success: false, error: t('play.running') };
@@ -163,6 +163,7 @@ export function LaunchProvider({ children }: { children: ReactNode }) {
       const rootDir = s.gameDir || defaultGameDir;
       const result = await window.electronAPI.launchGame({
         version: opts.version,
+        category: opts.category,
         profile: activeProfile,
         gameDir: s.gameDir || undefined,
         instanceGameDir: opts.instance

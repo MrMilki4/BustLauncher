@@ -5,6 +5,7 @@ import type {
   JavaInfo,
   LaunchOptions,
   LaunchProgress,
+  ReleaseVersionInfo,
   VersionDetails,
 } from './index';
 
@@ -28,6 +29,7 @@ export interface IElectronAPI {
   uninstallVersion(opts: { gameDir?: string; version: string }): Promise<{ success: boolean; error?: string }>;
   getVersionDetails(opts: { gameDir?: string; version: string }): Promise<{ success: boolean; details?: VersionDetails; error?: string }>;
   refreshManifest(): Promise<{ success: boolean; latest?: { release: string; snapshot: string }; error?: string }>;
+  getReleaseVersions(force?: boolean): Promise<{ success: boolean; versions?: ReleaseVersionInfo[]; error?: string }>;
 
   authOffline(username: string): Promise<{ success: boolean; profile?: AuthProfile; error?: string }>;
   authEly(opts: { username: string; password: string; clientToken?: string; totp?: string }): Promise<{ success: boolean; session?: ElySession; error?: string; code?: string }>;
