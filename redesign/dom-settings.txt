@@ -1,0 +1,46 @@
+main .relative h-screen overflow-y-auto pt-16 transition-[margin] duration-300
+  div .p-6 md:p-8 animate-fade-in
+    div .max-w-3xl mx-auto space-y-6
+      div .flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4
+        div .
+          h1 .text-3xl font-bold text-white :: Настройки
+          p .text-[#a0a0b0] mt-1 :: Java, память, поведение игры и язык
+        button .inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg-primary disabled:opacity-50 :: Сохранить
+      div .space-y-6
+        div[role=tablist] .gap-1 bg-[#0f3460]/50 rounded-lg p-1 grid grid-cols-4 w-full
+          button[role=tab] .px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 bg-[#1a1a2e] text-white shadow-sm whitespace-nowrap
+            span .hidden sm:inline :: Java и память
+          button[role=tab] .px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 text-[#a0a0b0] hover:text-white hover:bg-white/5 whitespace-nowrap
+            span .hidden sm:inline :: Игра
+          button[role=tab] .px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 text-[#a0a0b0] hover:text-white hover:bg-white/5 whitespace-nowrap
+            span .hidden sm:inline :: Дополнительно
+          button[role=tab] .px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 text-[#a0a0b0] hover:text-white hover:bg-white/5 whitespace-nowrap
+            span .hidden sm:inline :: Общие
+        div[role=tabpanel] .animate-in fade-in duration-200
+          div .rounded-xl transition-all duration-300 bg-[#16213e]/80 backdrop-blur-xl border border-[#2a2a4a] p-6
+            div .mb-4
+              h3 .text-xl font-semibold text-white :: Среда Java
+              p .text-[#a0a0b0] mt-1 :: Оставьте пустым для автоопределения. Лаунчер сам подберёт Java под вер
+            div .space-y-5
+              div .space-y-2
+                label .block text-sm font-medium text-[#a0a0b0] :: Исполняемый файл Java
+                div .flex gap-2
+                  div .w-full
+                    input[placeholder=Автопоиск] .w-full px-4 py-3 rounded-lg transition-all duration-200 bg-[#1a1a2e] border text-white placeholder-[#6b6b80] border-[#2a2a4a] hover:border-[#3a3a5a]
+                  button .inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg-primary disabled:opacity-50 :: Обзор
+                  button .inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg-primary disabled:opacity-50
+                div .flex items-center gap-2
+                  button .inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg-primary disabled:opacity-50 :: Автопоиск
+              div .space-y-3 pt-2 border-t border-[#2a2a4a]
+                div .flex items-center gap-2
+                  label .text-sm font-medium text-[#a0a0b0] :: Выделение памяти
+                div .grid gap-4 sm:grid-cols-2
+                  div .w-full
+                    label .block text-sm font-medium text-[#a0a0b0] mb-1.5 :: Минимум (МБ)
+                    input[type=number] .w-full px-4 py-3 rounded-lg transition-all duration-200 bg-[#1a1a2e] border text-white placeholder-[#6b6b80] border-[#2a2a4a] hover:border-[#3a3a5a]
+                  div .w-full
+                    label .block text-sm font-medium text-[#a0a0b0] mb-1.5 :: Максимум (МБ)
+                    input[type=number] .w-full px-4 py-3 rounded-lg transition-all duration-200 bg-[#1a1a2e] border text-white placeholder-[#6b6b80] border-[#2a2a4a] hover:border-[#3a3a5a]
+                div .h-2 bg-[#1a1a2e] rounded-full overflow-hidden border border-[#2a2a4a]
+                  div .h-full bg-gradient-to-r from-[#e94560] to-[#ff6b6b] rounded-full transition-all duration-300
+                p .text-xs text-[#6b6b80] :: Рекомендуется: 2–4 ГБ для новых версий, 2 ГБ для 1.16.5.

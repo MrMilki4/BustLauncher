@@ -22,6 +22,11 @@
 - **Сборки (instances).** Отдельные папки для разных миров; переименование,
   открытие папки, учёт наигранного времени.
 - **Консоль игры** с подсветкой ошибок, автопрокруткой и копированием лога.
+- **12 тем оформления:** Scratch (исходная), Aurora Glass, Daybreak, Neo-Brutalism,
+  Terminal Green, Pixel Craft, Synthwave, Washi Zen, Obsidian Gold, Mecha HUD,
+  Steampunk Brass и Crimson Velvet. Выбираются в «Настройках» и сохраняются между запусками.
+- **Читы (Bhack):** версии `1.16.5`, `1.21.1`, `1.21.11` и `26.1.2` ставятся на Quilt Loader
+  вместе с модом Bhack; у каждой версии свой каталог `mods`, поэтому моды не конфликтуют.
 - **Двуязычный интерфейс:** русский и английский.
 - **Безопасность:** песочница рендерера, `contextIsolation`, CSP, внешние ссылки
   открываются в системном браузере.
@@ -88,6 +93,13 @@ src/
   components/          # UI-кит (карточки, дропдауны, консоль, тосты…)
   hooks/               # useAuth, useLaunch
   i18n/                # русский и английский
+redesign/
+  themes.json          # список тем оформления
+  variants/            # CSS-варианты тем
+  theme-system/        # theme-manager (панель выбора тем в настройках)
+  build-themes.cjs     # сборка тем в asar_extract/dist
+BHack/
+  bhack-*.jar          # моды Bhack для 4 версий
 scripts/
   smoke-test.cjs       # смоук-тесты ядра
   make-icon.mjs        # генерация иконок

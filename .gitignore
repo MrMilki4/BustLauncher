@@ -38,3 +38,7 @@ screenshot.png
 *.njsproj
 *.sln
 *.sw?
+
+# Local build scratch
+release-build/
+backups/

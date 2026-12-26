@@ -1,0 +1,79 @@
+div[role=dialog] .fixed inset-0 z-40 flex items-start justify-center pt-20 px-4
+  div .fixed inset-0 bg-black/70 backdrop-blur-sm animate-fade-in
+  div .relative w-full max-w-5xl h-[80vh] max-h-[780px] flex flex-col rounded-2xl border border-[#2a2a4a] bg-[#131a30] shadow-[0_24px_70px_rgba(0,0,0,0.65)] overflow-hidden animate-in fade-in zoom-in-95 duration-200
+    div .flex items-center justify-between gap-4 px-6 py-4 border-b border-[#2a2a4a] bg-[#16213e]/80 shrink-0
+      div
+        h2 .text-xl font-bold text-white :: Выбор версии
+        p .text-sm text-[#a0a0b0] mt-0.5 :: Выберите раздел и версию для запуска
+      div .flex items-center gap-2
+        button .inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg-primary disabled:opacity-50 disabled:cursor-not-allowed bg-[#0f3460] text-white border border-[#2a2a4a] hover:border-[#e94560] hover:bg-[#16213e] px-3 py-1.5 text-sm :: Обновить список
+        button[aria-label=Закрыть] .p-2 rounded-lg text-[#a0a0b0] hover:text-white hover:bg-white/5 transition-colors
+    div .px-6 pt-4 pb-3 space-y-3 border-b border-[#2a2a4a]/70 shrink-0
+      div .flex items-center gap-2 flex-wrap
+        button[data-tab=normal] .flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium border transition-all bg-white/[0.02] border-[#2a2a4a] text-[#a0a0b0] hover:text-white hover:border-[#3a3a5a] :: Обычный
+          span .px-1.5 py-0.5 rounded-md text-[11px] font-mono bg-white/5 text-[#8a8a9e] :: 105
+        button[data-tab=cheats] .flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium border transition-all bg-[#e94560]/15 border-[#e94560]/50 text-white shadow-[0_0_18px_rgba(233,69,96,0.18)] :: Читы
+          span .px-1.5 py-0.5 rounded-md text-[11px] font-mono bg-[#e94560]/25 text-white :: 4
+        button[data-tab=installed] .flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium border transition-all bg-white/[0.02] border-[#2a2a4a] text-[#a0a0b0] hover:text-white hover:border-[#3a3a5a] :: Установленные
+          span .px-1.5 py-0.5 rounded-md text-[11px] font-mono bg-white/5 text-[#8a8a9e] :: 0
+      div .flex items-center gap-3
+        div .relative flex-1
+          input[placeholder=Поиск версии (например, 1.20.4)…] .w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#0f1526] border border-[#2a2a4a] text-sm text-white placeholder-[#6b6b80] focus:outline-none focus:border-[#e94560]/60 transition-colors
+        span .text-xs text-[#6b6b80] whitespace-nowrap :: Найдено: 4
+    div .flex-1 min-h-0 overflow-y-auto p-4 space-y-2
+      div .flex items-start gap-3 p-3.5 mb-3 rounded-xl bg-amber-500/[0.07] border border-amber-500/25 text-xs text-amber-200/80 leading-relaxed
+        span :: Все версии в этом разделе устанавливаются сразу с мод-загрузчиком Bhack (совместим с модам
+      div .group flex items-center gap-4 p-3.5 rounded-xl border cursor-pointer transition-all duration-150 bg-[#e94560]/10 border-[#e94560]/50 shadow-[0_0_20px_rgba(233,69,96,0.12)]
+        div .w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-xs font-bold bg-white/[0.04] border border-white/5 text-red-400 :: 1.16
+        div .min-w-0 flex-1
+          div .flex items-center gap-2 flex-wrap
+            span .font-semibold text-base text-red-400 :: 1.16.5
+            span .inline-flex items-center gap-1.5 font-medium rounded-full border bg-[#fbbf24]/20 text-[#fbbf24] border-[#fbbf24]/30 px-2 py-0.5 text-xs :: Bhack
+          div .text-xs text-[#6b6b80] mt-1 flex items-center gap-2 flex-wrap
+            span :: 14 янв. 2021 г.
+            span :: · Java 8
+        div .flex items-center gap-2 shrink-0
+          button .inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg-primary disabled:opacity-50 disabled:cursor-not-allowed bg-[#0f3460] text-white border border-[#2a2a4a] hover:border-[#e94560] hover:bg-[#16213e] px-3 py-1.5 text-sm :: Установить
+          span .flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-[#e94560] :: Выбрана
+      div .group flex items-center gap-4 p-3.5 rounded-xl border cursor-pointer transition-all duration-150 bg-[#1a1a2e]/70 border-[#26263f] hover:border-[#3a3a5a] hover:bg-[#1e1e36]
+        div .w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-xs font-bold bg-white/[0.04] border border-white/5 text-emerald-400 :: 1.21
+        div .min-w-0 flex-1
+          div .flex items-center gap-2 flex-wrap
+            span .font-semibold text-base text-emerald-400 :: 1.21.1
+            span .inline-flex items-center gap-1.5 font-medium rounded-full border bg-[#fbbf24]/20 text-[#fbbf24] border-[#fbbf24]/30 px-2 py-0.5 text-xs :: Bhack
+          div .text-xs text-[#6b6b80] mt-1 flex items-center gap-2 flex-wrap
+            span :: 8 авг. 2024 г.
+            span :: · Java 21
+        div .flex items-center gap-2 shrink-0
+          button .inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg-primary disabled:opacity-50 disabled:cursor-not-allowed bg-[#0f3460] text-white border border-[#2a2a4a] hover:border-[#e94560] hover:bg-[#16213e] px-3 py-1.5 text-sm :: Установить
+          button .inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg-primary disabled:opacity-50 disabled:cursor-not-allowed bg-gradient-to-r from-[#e94560] to-[#c73659] text-white shadow-[0_0_20px_rgba(233,69,96,0.3)] hover:shadow-[0_0_30px_rgba(233,69,96,0.5)] hover:-translate-y-0.5 active:translate-y-0 px-3 :: Выбрать
+      div .group flex items-center gap-4 p-3.5 rounded-xl border cursor-pointer transition-all duration-150 bg-[#1a1a2e]/70 border-[#26263f] hover:border-[#3a3a5a] hover:bg-[#1e1e36]
+        div .w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-xs font-bold bg-white/[0.04] border border-white/5 text-emerald-400 :: 1.21
+        div .min-w-0 flex-1
+          div .flex items-center gap-2 flex-wrap
+            span .font-semibold text-base text-emerald-400 :: 1.21.11
+            span .inline-flex items-center gap-1.5 font-medium rounded-full border bg-[#fbbf24]/20 text-[#fbbf24] border-[#fbbf24]/30 px-2 py-0.5 text-xs :: Bhack
+          div .text-xs text-[#6b6b80] mt-1 flex items-center gap-2 flex-wrap
+            span :: 9 дек. 2025 г.
+            span :: · Java 21
+        div .flex items-center gap-2 shrink-0
+          button .inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg-primary disabled:opacity-50 disabled:cursor-not-allowed bg-[#0f3460] text-white border border-[#2a2a4a] hover:border-[#e94560] hover:bg-[#16213e] px-3 py-1.5 text-sm :: Установить
+          button .inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg-primary disabled:opacity-50 disabled:cursor-not-allowed bg-gradient-to-r from-[#e94560] to-[#c73659] text-white shadow-[0_0_20px_rgba(233,69,96,0.3)] hover:shadow-[0_0_30px_rgba(233,69,96,0.5)] hover:-translate-y-0.5 active:translate-y-0 px-3 :: Выбрать
+      div .group flex items-center gap-4 p-3.5 rounded-xl border cursor-pointer transition-all duration-150 bg-[#1a1a2e]/70 border-[#26263f] hover:border-[#3a3a5a] hover:bg-[#1e1e36]
+        div .w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-xs font-bold bg-white/[0.04] border border-white/5 text-sky-400 :: 26.1
+        div .min-w-0 flex-1
+          div .flex items-center gap-2 flex-wrap
+            span .font-semibold text-base text-sky-400 :: 26.1.2
+            span .inline-flex items-center gap-1.5 font-medium rounded-full border bg-[#fbbf24]/20 text-[#fbbf24] border-[#fbbf24]/30 px-2 py-0.5 text-xs :: Bhack
+          div .text-xs text-[#6b6b80] mt-1 flex items-center gap-2 flex-wrap
+            span :: 9 апр. 2026 г.
+            span :: · Java 25
+        div .flex items-center gap-2 shrink-0
+          button .inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg-primary disabled:opacity-50 disabled:cursor-not-allowed bg-[#0f3460] text-white border border-[#2a2a4a] hover:border-[#e94560] hover:bg-[#16213e] px-3 py-1.5 text-sm :: Установить
+          button .inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg-primary disabled:opacity-50 disabled:cursor-not-allowed bg-gradient-to-r from-[#e94560] to-[#c73659] text-white shadow-[0_0_20px_rgba(233,69,96,0.3)] hover:shadow-[0_0_30px_rgba(233,69,96,0.5)] hover:-translate-y-0.5 active:translate-y-0 px-3 :: Выбрать
+    div .flex items-center justify-between gap-4 px-6 py-3.5 border-t border-[#2a2a4a] bg-[#16213e]/70 shrink-0
+      div .flex items-center gap-2 text-sm text-[#a0a0b0] min-w-0
+        span :: Сейчас :
+        span .font-semibold text-white :: 1.16.5
+        span .inline-flex items-center gap-1.5 font-medium rounded-full border bg-[#fbbf24]/20 text-[#fbbf24] border-[#fbbf24]/30 px-2 py-0.5 text-xs :: Читы
+      button .inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg-primary disabled:opacity-50 disabled:cursor-not-allowed bg-[#0f3460] text-white border border-[#2a2a4a] hover:border-[#e94560] hover:bg-[#16213e] px-3 py-1.5 text-sm :: Закрыть

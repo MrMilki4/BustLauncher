@@ -1,0 +1,111 @@
+div
+  div .h-screen overflow-hidden bg-[#1a1a2e] text-white
+    div .pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(233,69,96,0.07),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(15,52,96,0.5),transparent_60%)]
+    aside .fixed left-0 top-0 h-full z-40 flex flex-col bg-[#16213e]/80 backdrop-blur-xl border-r border-[#2a2a4a] transition-[width] duration-300 ease-in-out
+      div .app-drag flex items-center h-16 px-4 border-b border-[#2a2a4a] shrink-0
+        div .w-9 h-9 rounded-xl bg-gradient-to-br from-[#e94560] to-[#ff6b6b] flex items-center justify-center shadow-[0_0_18px_rgba(233,69,96,0.4)] shrink-0
+        div .ml-3 min-w-0
+          p .font-bold text-white leading-tight truncate :: Bust Launcher
+          p .text-[10px] text-[#6b6b80] leading-tight truncate :: Офлайн и Ely.by
+      nav[aria-label=Main navigation] .flex-1 px-3 py-4 space-y-1.5 overflow-y-auto
+        a[href=#/] .relative flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 group bg-gradient-to-r from-[#e94560]/20 to-[#ff6b6b]/5 text-white
+          span .absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-[#e94560]
+          span .flex-1 font-medium text-sm :: Играть
+        a[href=#/instances] .relative flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 group text-[#a0a0b0] hover:text-white hover:bg-white/5 border
+          span .flex-1 font-medium text-sm :: Сборки
+        a[href=#/settings] .relative flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 group text-[#a0a0b0] hover:text-white hover:bg-white/5 border
+          span .flex-1 font-medium text-sm :: Настройки
+      div .p-3 border-t border-[#2a2a4a] shrink-0
+        div .flex items-center gap-2.5 px-2 py-2 mb-2 rounded-xl bg-[#1a1a2e]/60 border border-[#2a2a4a]
+          div .relative inline-flex shrink-0
+            img .w-8 h-8 text-sm rounded-full object-cover bg-[#0f3460]
+          div .min-w-0 flex-1
+            p .text-sm font-medium text-white truncate :: Steve
+            p .text-[10px] text-[#6b6b80] :: Офлайн
+        button[aria-label=Свернуть панель] .w-full flex items-center gap-2 px-3 py-2 rounded-lg text-[#6b6b80] hover:text-white hover:bg-white/5 transition-colors text-sm
+          span :: Свернуть панель
+    header .app-drag fixed top-0 right-0 h-16 z-30 flex items-center justify-between pl-6 pr-3 bg-[#16213e]/70 backdrop-blur-xl border-b
+      div .flex items-center gap-3
+        h1 .text-lg font-semibold text-white :: Играть
+        button[data-testid=open-version-picker,title=Выбор версии] .app-no-drag flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-[#2a2a4a] hover:border-[#e94560]/50 hover:bg-white/[0.07] transition-all
+          span .text-sm font-medium text-white :: 1.16.5
+          span .inline-flex items-center gap-1.5 font-medium rounded-full border bg-[#fbbf24]/20 text-[#fbbf24] border-[#fbbf24]/30 px-2 py-0.5 text-xs :: Читы
+      div .app-no-drag flex items-center gap-2
+        div .relative
+          button .flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-xl transition-all duration-200 hover:bg-white/5
+            div .relative inline-flex shrink-0
+              img .w-8 h-8 text-sm rounded-full object-cover bg-[#0f3460]
+              span[aria-label=online] .absolute bottom-0 right-0 rounded-full border-2 border-[#1a1a2e] w-2.5 h-2.5 bg-[#4ade80]
+            span .text-sm font-medium text-white max-w-[120px] truncate hidden sm:block :: Steve
+        div .flex items-center gap-1 ml-2 pl-3 border-l border-[#2a2a4a]
+          span .inline-flex
+            button[aria-label=Свернуть] .p-2 rounded-lg text-[#a0a0b0] hover:text-white hover:bg-white/5 transition-colors
+          span .inline-flex
+            button[aria-label=Развернуть] .p-2 rounded-lg text-[#a0a0b0] hover:text-white hover:bg-white/5 transition-colors
+          span .inline-flex
+            button[aria-label=Закрыть] .p-2 rounded-lg text-[#a0a0b0] hover:text-white hover:bg-[#e94560] transition-colors
+    main .relative h-screen overflow-y-auto pt-16 transition-[margin] duration-300
+      div .p-6 md:p-8 animate-fade-in
+        div .max-w-5xl mx-auto space-y-6
+          div
+            h1 .text-3xl font-bold text-white :: Играть
+            p .text-[#a0a0b0] mt-1 :: Выберите версию и аккаунт — и вперёд
+          div .grid gap-6 lg:grid-cols-3
+            div .rounded-xl transition-all duration-300 bg-[#16213e]/90 backdrop-blur-xl border border-[#3a3a5a] shadow-[0_4px_20px_rgba(0,0,0,0.4)] p-6 lg:col-span-2
+              div .space-y-5
+                div .space-y-2
+                  label .block text-sm font-medium text-[#a0a0b0] :: Версия
+                  button[data-testid=open-version-picker] .w-full flex items-center justify-between gap-3 p-4 rounded-xl bg-[#1a1a2e]/60 border border-[#2a2a4a] hover:border-[#e94560]/50 transition-all text-left group
+                    div .flex items-center gap-3 min-w-0
+                      div .w-11 h-11 rounded-xl bg-[#e94560]/10 border border-[#e94560]/25 flex items-center justify-center shrink-0
+                      div .min-w-0
+                        div .flex items-center gap-2 flex-wrap
+                          span .text-lg font-bold text-white :: 1.16.5
+                          span .inline-flex items-center gap-1.5 font-medium rounded-full border bg-[#fbbf24]/20 text-[#fbbf24] border-[#fbbf24]/30 px-2 py-0.5 text-xs :: Читы
+                        p .text-xs text-[#6b6b80] mt-1 :: 14 янв. 2021 г. · Java 8
+                    span .flex items-center gap-1.5 text-sm text-[#a0a0b0] group-hover:text-white shrink-0 :: Изменить
+                div .space-y-2
+                  label .block text-sm font-medium text-[#a0a0b0] :: Аккаунт
+                  div .flex items-center gap-4 p-4 bg-[#1a1a2e]/60 border border-[#2a2a4a] rounded-xl
+                    div .relative inline-flex shrink-0
+                      img .w-12 h-12 text-lg rounded-full object-cover bg-[#0f3460]
+                      span[aria-label=online] .absolute bottom-0 right-0 rounded-full border-2 border-[#1a1a2e] w-3 h-3 bg-[#4ade80]
+                    div .flex-1 min-w-0
+                      p .font-medium text-white truncate :: Steve
+                      span .inline-flex items-center gap-1.5 font-medium rounded-full border bg-[#fbbf24]/20 text-[#fbbf24] border-[#fbbf24]/30 px-2 py-0.5 text-xs mt-1 :: Офлайн
+                  div .flex gap-2
+                    button .inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg-primary disabled:opacity-50 disabled:cursor-not-allowed bg-[#0f3460] :: Добавить офлайн
+                    button .inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg-primary disabled:opacity-50 disabled:cursor-not-allowed bg-[#0f3460] :: Добавить Ely.by
+                button .inline-flex items-center justify-center transition-all duration-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg-primary disabled:opacity-50 disabled:cursor-not-allowed bg-gradient-to-r from-[#e94560] :: Установить и играть · 1.16.5
+                div .space-y-2
+                  button .flex items-center gap-2 text-sm text-[#a0a0b0] hover:text-white transition-colors :: Консоль
+            div .space-y-6
+              div .rounded-xl transition-all duration-300 bg-[#16213e]/80 backdrop-blur-xl border border-[#2a2a4a] p-6
+                div .mb-4
+                  h3 .font-semibold text-white text-base :: Настройка
+                div .space-y-3
+                  div .flex items-center gap-3 p-3 rounded-lg bg-[#1a1a2e]/60 border border-[#2a2a4a]
+                    div .min-w-0 flex-1
+                      p .text-xs text-[#6b6b80] :: Java
+                      p .text-sm text-white truncate :: Авто (под версию)
+                  div .flex items-center gap-3 p-3 rounded-lg bg-[#1a1a2e]/60 border border-[#2a2a4a]
+                    div .min-w-0 flex-1
+                      p .text-xs text-[#6b6b80] :: Память
+                      p .text-sm text-white :: 8.0 GB
+                  button .w-full flex items-center gap-3 p-3 rounded-lg bg-[#1a1a2e]/60 border border-[#2a2a4a] hover:border-[#3a3a5a] transition-colors text-left
+                    div .min-w-0 flex-1
+                      p .text-xs text-[#6b6b80] :: Папка игры
+                      p .text-sm text-white truncate :: По умолчанию
+                  button .inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg-primary disabled:opacity-50 disabled:cursor-not-allowed bg-[#0f3460] :: Открыть настройки
+              div .rounded-xl transition-all duration-300 bg-[#16213e]/80 backdrop-blur-xl border border-[#2a2a4a] p-6
+                div .mb-4
+                  h3 .font-semibold text-white text-base :: Об этой версии
+                div .space-y-3
+                  div .flex items-center justify-between gap-2
+                    span .text-2xl font-bold text-red-400 :: 1.16.5
+                    span .inline-flex items-center gap-1.5 font-medium rounded-full border bg-transparent text-[#a0a0b0] border-[#2a2a4a] px-2 py-0.5 text-xs :: Релиз
+                  span .inline-flex items-center gap-1.5 font-medium rounded-full border bg-[#fbbf24]/20 text-[#fbbf24] border-[#fbbf24]/30 px-2 py-0.5 text-xs :: Читы
+                  div .flex items-center gap-2 text-sm text-[#a0a0b0] :: Выпущена : 14 янв. 2021 г.
+                  div .flex items-center gap-2 text-sm text-[#a0a0b0] :: Нужна Java 8
+                  p .text-xs text-[#6b6b80] leading-relaxed :: Java определяется автоматически; недостающие среды скачиваются с Adoptium.
+  div .fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm

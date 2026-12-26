@@ -1,0 +1,75 @@
+{
+  "themes": [
+    {
+      "id": "scratch",
+      "name": "Scratch",
+      "desc": "Исходное оформление лаунчера"
+    },
+    {
+      "id": "aurora",
+      "name": "Aurora Glass",
+      "desc": "Северное сияние и матовое стекло",
+      "variant": "v01-aurora"
+    },
+    {
+      "id": "daybreak",
+      "name": "Daybreak",
+      "desc": "Светлый минимализм с индиго-акцентами",
+      "variant": "v02-daybreak"
+    },
+    {
+      "id": "brutal",
+      "name": "Neo-Brutalism",
+      "desc": "Кислотный жёлтый и жёсткие тени",
+      "variant": "v03-brutal"
+    },
+    {
+      "id": "terminal",
+      "name": "Terminal Green",
+      "desc": "Фосфорный CRT-терминал",
+      "variant": "v04-terminal"
+    },
+    {
+      "id": "pixel",
+      "name": "Pixel Craft",
+      "desc": "Пиксельный интерфейс в духе Minecraft",
+      "variant": "v05-pixel"
+    },
+    {
+      "id": "synthwave",
+      "name": "Synthwave",
+      "desc": "Неоновый ретро-футуризм 80-х",
+      "variant": "v06-synthwave"
+    },
+    {
+      "id": "washi",
+      "name": "Washi Zen",
+      "desc": "Японский минимализм: бумага васи и тушь",
+      "variant": "v07-washi"
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian Gold",
+      "desc": "Чёрный обсидиан и сияющее золото",
+      "variant": "v08-obsidian"
+    },
+    {
+      "id": "mecha",
+      "name": "Mecha HUD",
+      "desc": "Тактический кокпит пилота меха",
+      "variant": "v09-mecha"
+    },
+    {
+      "id": "steampunk",
+      "name": "Steampunk Brass",
+      "desc": "Латунь, медь и паровые механизмы",
+      "variant": "v10-steampunk"
+    },
+    {
+      "id": "velvet",
+      "name": "Crimson Velvet",
+      "desc": "Винный бархат и розовое золото",
+      "variant": "v11-velvet"
+    }
+  ]
+}
